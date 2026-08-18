@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Dashcam - Live Stream Monitor & Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Bar -->
+    <header class="header">
+      <div class="logo-group">
+        <span class="pulse-dot red"></span>
+        <h1>POCKET DASHCAM <span class="badge">PRO</span></h1>
+      </div>
+      <div class="server-status">
+        <span class="label">INGEST SERVER:</span>
+        <span class="value">15.207.177.194:1936</span>
+        <span class="status-indicator online">ONLINE</span>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Left Control Panel -->
+      <section class="panel control-panel">
+        <h2>Identity & Stream Config</h2>
+        <div class="input-group">
+          <label for="rollNoInput">ENTER ROLL NUMBER</label>
+          <div class="input-row">
+            <input type="text" id="rollNoInput" placeholder="e.g. 22BCS0421" uppercase autocomplete="off">
+            <button id="applyBtn" class="btn primary">Update Feeds</button>
+          </div>
+          <small class="help-text">Uppercase, no spaces. Matches official ID string.</small>
+        </div>
+
+        <div class="endpoint-cards">
+          <div class="card">
+            <div class="card-header">
+              <span class="cam-tag front">FRONT CAMERA</span>
+              <button class="copy-btn" onclick="copyText('frontRtmpUrl')">Copy</button>
+            </div>
+            <code id="frontRtmpUrl">rtmp://15.207.177.194:1936/hackathon/YOUR_ROLL_front</code>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="cam-tag back">BACK CAMERA</span>
+              <button class="copy-btn" onclick="copyText('backRtmpUrl')">Copy</button>
+            </div>
+            <code id="backRtmpUrl">rtmp://15.207.177.194:1936/hackathon/YOUR_ROLL_back</code>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="cam-tag flv">HTTP-FLV STREAM</span>
+              <button class="copy-btn" onclick="copyText('flvFrontUrl')">Copy</button>
+            </div>
+            <code id="flvFrontUrl">http://15.207.177.194:8081/hackathon/YOUR_ROLL_front.flv</code>
+          </div>
+        </div>
+
+        <!-- Tier Checklist -->
+        <div class="tier-box">
+          <h3>HACKATHON TIER COMPLIANCE</h3>
+          <ul class="checklist">
+            <li class="check-item tier1">
+              <span class="icon">✓</span>
+              <div>
+                <strong>TIER 1 (Single Camera + Audio)</strong>
+                <p>1280x720 25fps H.264 + AAC live audio</p>
+              </div>
+            </li>
+            <li class="check-item tier2">
+              <span class="icon">✓</span>
+              <div>
+                <strong>TIER 2 (Both Cameras at Once)</strong>
+                <p>Concurrent dual RTMP streams + composite fallback</p>
+              </div>
+            </li>
+            <li class="check-item tier3">
+              <span class="icon">✓</span>
+              <div>
+                <strong>TIER 3 (Survive the Road)</strong>
+                <p>10+ min screen-lock survival & auto-reconnect engine</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right Player Monitor Panel -->
+      <section class="panel player-panel">
+        <div class="player-header">
+          <h2>Official Live Server Player</h2>
+          <a id="externalViewerBtn" href="http://15.207.177.194:8081/web/player.html" target="_blank" class="btn secondary">
+            Open Fullscreen Player ↗
+          </a>
+        </div>
+
+        <div class="iframe-container">
+          <iframe id="viewerFrame" src="http://15.207.177.194:8081/web/player.html" title="Hackathon Live Player"></iframe>
+        </div>
+
+        <div class="quick-instructions">
+          <h4>💡 Testing Instructions</h4>
+          <ol>
+            <li>Launch the <strong>Pocket Dashcam</strong> app on your smartphone.</li>
+            <li>Enter your Roll Number (e.g. <code>22BCS0421</code>) in the app.</li>
+            <li>Tap <strong>START DASHCAM</strong> in Dual Stream mode.</li>
+            <li>Type the same Roll Number into the box above and click <strong>Update Feeds</strong>.</li>
+            <li>Your front and back feeds will appear side-by-side in the live player frame!</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
